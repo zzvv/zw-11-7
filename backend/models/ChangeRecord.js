@@ -13,7 +13,10 @@ const changeRecordSchema = new mongoose.Schema({
   reason: { type: String, required: true },
   changedBy: { type: String, required: true },
   changedAt: { type: Date, default: Date.now },
-  snapshot: { type: mongoose.Schema.Types.Mixed }
+  snapshot: { type: mongoose.Schema.Types.Mixed },
+  approvalStatus: { type: String, enum: ['待审批', '已通过', '已拒绝'], default: '待审批' },
+  approvedBy: { type: String },
+  approvedAt: { type: Date }
 }, { timestamps: true });
 
 module.exports = mongoose.model('ChangeRecord', changeRecordSchema);

@@ -66,6 +66,18 @@ export const ContractProvider = ({ children }) => {
     return res.data
   }
 
+  const validateContractStatus = async (id, targetStatus) => {
+    const res = await axios.post(`${API_BASE}/contracts/${id}/validate-status`, { targetStatus })
+    return res.data
+  }
+
+  const updateContractStatus = async (id, status) => {
+    const res = await axios.put(`${API_BASE}/contracts/${id}/status`, { status })
+    await fetchContracts()
+    await fetchStats()
+    return res.data
+  }
+
   useEffect(() => {
     fetchContracts()
     fetchStats()
@@ -76,7 +88,8 @@ export const ContractProvider = ({ children }) => {
     <ContractContext.Provider value={{
       contracts, stats, alerts, loading,
       fetchContracts, fetchStats, fetchAlerts,
-      createContract, updateContract, deleteContract, importContracts
+      createContract, updateContract, deleteContract, importContracts,
+      validateContractStatus, updateContractStatus
     }}>
       {children}
     </ContractContext.Provider>
