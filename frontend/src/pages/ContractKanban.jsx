@@ -13,7 +13,7 @@ const STATUS_COLUMNS = [
 ]
 
 export default function ContractKanban() {
-  const { contracts, loading, validateContractStatus, updateContractStatus, fetchContracts } = useContracts()
+  const { contracts, loading, updateContractStatus, fetchContracts } = useContracts()
   const [draggedContract, setDraggedContract] = useState(null)
   const [dragOverColumn, setDragOverColumn] = useState(null)
   const [blockedModal, setBlockedModal] = useState(null)
@@ -69,16 +69,14 @@ export default function ContractKanban() {
     setProcessingId(contractId)
 
     try {
-      const validation = await validateContractStatus(contractId, targetStatus)
+      const result = await updateContractStatus(contractId, targetStatus)
 
-      if (!validation.data.canChange) {
+      if (result && result.blocked) {
         setBlockedModal({
           contract: draggedContract,
           targetStatus,
-          reasons: validation.data.blockedReasons
+          reasons: result.data.blockedReasons
         })
-      } else {
-        await updateContractStatus(contractId, targetStatus)
       }
     } catch (err) {
       console.error(err)

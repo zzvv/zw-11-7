@@ -72,10 +72,22 @@ export const ContractProvider = ({ children }) => {
   }
 
   const updateContractStatus = async (id, status) => {
-    const res = await axios.put(`${API_BASE}/contracts/${id}/status`, { status })
-    await fetchContracts()
-    await fetchStats()
-    return res.data
+    try {
+      const res = await axios.put(`${API_BASE}/contracts/${id}/status`, { status })
+      await fetchContracts()
+      await fetchStats()
+      return res.data
+    } catch (err) {
+      if (err.response && err.response.status === 400 && err.response.data) {
+        return {
+          success: false,
+          blocked: true,
+          message: err.response.data.message,
+          data: err.response.data.data
+        }
+      }
+      throw err
+    }
   }
 
   useEffect(() => {
